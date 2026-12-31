@@ -1,3 +1,10 @@
+// Remembers the language a visitor picks, so a phone set to Chinese stays on English if they chose it.
+document.querySelectorAll('.lang').forEach(function (link) {
+  link.addEventListener('click', function () {
+    try { localStorage.setItem('language', link.hreflang === 'en' ? 'en' : 'zh'); } catch (e) {}
+  });
+});
+
 // Opens and closes the menu on phones. Without JavaScript the links simply stay visible.
 (function () {
   var button = document.querySelector('.menu-button');

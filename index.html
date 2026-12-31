@@ -3,6 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+// Phones and computers set to Chinese get the Chinese page, unless the visitor has chosen English.
+(function () {
+  var first = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+  var choseEnglish = document.referrer.indexOf(location.origin + '/') === 0;
+  try { choseEnglish = choseEnglish || localStorage.getItem('language') === 'en'; } catch (e) {}
+  if (/^zh\b/i.test(first) && !choseEnglish) location.replace('zh/' + location.hash);
+})();
+</script>
 <title>Chye Kee Beancurd Manufacture Co | Fresh handmade beancurd skin, Singapore</title>
 <meta name="description" content="Fresh beancurd skin (tofu skin, tau kee, fu zuk 腐竹), handmade in Singapore since the 1950s. No additives. We supply restaurants and welcome walk-ins in Bedok.">
 <meta name="theme-color" content="#9F1300">
