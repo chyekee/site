@@ -18,10 +18,10 @@
 <main>
   <h1>Page not found</h1>
   <p>This page does not exist, or it has moved.</p>
-  <p><a id="home" href="/website/">Go to the Chye Kee Beancurd home page</a></p>
+  <p><a id="home" href="/site/">Go to the Chye Kee Beancurd home page</a></p>
 </main>
 <script>
-  // On github.io the site lives under /website/. On its own domain it is at the root.
+  // On github.io the site lives under /site/. On its own domain it is at the root.
   if (!/\.github\.io$/.test(location.hostname)) document.getElementById('home').href = '/';
 </script>
 </body>
