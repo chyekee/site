@@ -12,13 +12,22 @@
   font-weight: 200 900;
   font-display: swap;
 }
-/* Holds only the Chinese characters used on this page. Add any new ones to the font first. */
+/* Holds only the Chinese characters used on the English page. Add any new ones to the font first. */
 @font-face {
   font-family: "Chye Kee Names";
   src: url("../fonts/noto-serif-cjk-names.woff2") format("woff2");
   font-weight: 700;
   font-display: swap;
   unicode-range: U+4E00-9FFF;
+}
+
+/* Holds only the characters in the headings of the Chinese page. */
+@font-face {
+  font-family: "Chye Kee Headings";
+  src: url("../fonts/noto-serif-cjk-headings.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+3000-303F, U+4E00-9FFF, U+FF00-FFEF;
 }
 
 :root {
@@ -37,6 +46,14 @@
 
   --gutter: 1.25rem;
   --section: 4.5rem;
+}
+
+/* Chinese page. Body text uses the reader's own Chinese font, so nothing large has to load. */
+:root:lang(zh) {
+  --serif: "Source Serif 4", "Chye Kee Headings", "Songti SC", "Noto Serif CJK SC", serif;
+  --sans: "Source Sans 3", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", sans-serif;
+  --chinese: "Chye Kee Headings", "Songti SC", "Noto Serif CJK SC", serif;
+  text-spacing-trim: trim-start;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -66,6 +83,9 @@ h1 { font-size: clamp(2rem, 1.35rem + 2.6vw, 3.25rem); font-weight: 500; line-he
 h2 { font-size: clamp(2rem, 1.6rem + 1.7vw, 2.875rem); font-weight: 500; line-height: 1.15; letter-spacing: -0.012em; color: var(--red); }
 h3 { font-size: 1.4375rem; font-weight: 600; line-height: 1.25; }
 p { max-width: 36em; text-wrap: pretty; }
+:where(:root:lang(zh)) :is(h1, h2) { letter-spacing: 0; line-height: 1.3; }
+:where(:root:lang(zh)) p { line-height: 1.75; }
+.phrase { display: inline-block; }  /* keeps Chinese words in one piece at the end of a line */
 
 a { color: var(--red); text-underline-offset: 0.2em; }
 :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
@@ -104,10 +124,17 @@ a { color: var(--red); text-underline-offset: 0.2em; }
   font: 600 1.25rem/1.1 var(--serif); color: var(--ink); text-decoration: none;
 }
 .brand img { width: 3rem; height: 3rem; }
+.brand span { max-width: 4.8em; }
+.lang { margin-left: auto; padding: 0.625rem 0.875rem; font-weight: 600; text-underline-offset: 0.3em; }
+.lang:lang(zh) { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", sans-serif; }
 .site-header nav ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
 .site-header nav a { display: block; padding: 0.625rem 0; color: var(--ink); font-weight: 500; text-decoration: none; }
 .site-header nav a:hover { color: var(--red); text-decoration: underline; text-decoration-thickness: 2px; }
 .menu-button { display: none; }
+@media (min-width: 48rem) {
+  .site-header nav { margin-left: auto; }
+  .lang { order: 1; margin-left: 0.875rem; padding-right: 0; }
+}
 
 @media (max-width: 47.99rem) {
   .js .menu-button {
@@ -121,6 +148,12 @@ a { color: var(--red); text-underline-offset: 0.2em; }
   .js .site-header nav ul { display: block; }
   .js .site-header nav li { border-top: 1px solid var(--rule); }
   .js .site-header nav a { padding: 0.875rem 0; font-size: 1.1875rem; }
+}
+
+@media (max-width: 21.99rem) {
+  .brand { gap: 0.5rem; }
+  .brand img { width: 2.5rem; height: 2.5rem; }
+  .lang { padding-inline: 0.5rem; }
 }
 
 /* Hero */
@@ -255,6 +288,7 @@ a { color: var(--red); text-underline-offset: 0.2em; }
 @media (min-width: 56.25rem) {
   :root { --section: 7rem; }
   .brand img { width: 3.25rem; height: 3.25rem; }
+  .brand span { max-width: none; }
   .site-header nav ul { gap: 2.25rem; }
 
   .hero { display: grid; grid-template-columns: 1fr 1.2fr; min-height: min(44rem, calc(100svh - 4.6rem)); }

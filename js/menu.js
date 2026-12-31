@@ -3,10 +3,11 @@
   var button = document.querySelector('.menu-button');
   var menu = document.getElementById('menu');
   if (!button || !menu) return;
+  var openLabel = button.textContent;
 
   function set(open) {
     button.setAttribute('aria-expanded', String(open));
-    button.textContent = open ? 'Close' : 'Menu';
+    button.textContent = open ? button.dataset.close : openLabel;
     menu.classList.toggle('open', open);
   }
 
