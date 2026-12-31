@@ -174,7 +174,7 @@ a { color: var(--red); text-underline-offset: 0.2em; }
 .clipping { display: block; margin-top: 1.25rem; }
 .clipping img { width: 100%; height: auto; }
 .press .button { display: flex; width: fit-content; margin-top: 1.25rem; }
-.press figcaption { margin-top: 1.25rem; font-size: 1rem; }
+.press figcaption { margin-top: 0.625rem; font-size: 1rem; }
 
 .timeline { border-left: 2px solid var(--red); margin-left: 0.4375rem; }
 .timeline li { position: relative; padding: 0 0 2.25rem 1.75rem; }
