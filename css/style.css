@@ -256,11 +256,15 @@ a { color: var(--red); text-underline-offset: 0.2em; }
 
 /* Footer */
 .site-footer { padding-block: 2.5rem; background: var(--red-deep); color: var(--cream); }
-.site-footer .wrap { display: grid; gap: 1.25rem; justify-items: start; }
+.site-footer .wrap { display: grid; grid-template-columns: 1fr auto; gap: 1.25rem; justify-items: start; align-items: end; }
+.site-footer img, .site-footer img + p { grid-column: 1 / -1; }
 .site-footer img { width: 6rem; height: 6rem; }
 .site-footer [lang] { font: 700 1.125rem/1.6 var(--chinese); color: var(--gold); }
 .site-footer a { display: inline-block; padding-block: 0.5rem; color: var(--cream); }
 .footer-links { display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
+/* Visit count: small, at the right-hand end of the links. */
+.visits { font-size: 0.6875rem; font-weight: 600; line-height: 1.3; letter-spacing: 0.1em; text-align: right; text-transform: uppercase; white-space: nowrap; }
+.visits strong { display: block; font-size: 1.25rem; font-style: italic; font-weight: 700; line-height: 1.2; letter-spacing: 0; }
 
 @media (max-width: 29.99rem) {
   .visit .actions { display: grid; }
@@ -281,7 +285,8 @@ a { color: var(--red); text-underline-offset: 0.2em; }
   .visit-grid { grid-template-columns: 1fr 1fr; gap: 3rem; }
   /* Widths follow the photo shapes (4:3 and 3:2), so both come out the same height uncropped. */
   .visit-photos { grid-template-columns: 1.3333fr 1.5fr; }
-  .site-footer .wrap { grid-template-columns: auto 1fr auto; align-items: center; gap: 1.5rem; }
+  .site-footer .wrap { grid-template-columns: auto 1fr auto auto; align-items: center; gap: 1.5rem; }
+  .site-footer img, .site-footer img + p { grid-column: auto; }
 }
 
 /* Desktop */

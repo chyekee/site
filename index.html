@@ -9,7 +9,15 @@
   var first = (navigator.languages && navigator.languages[0]) || navigator.language || '';
   var choseEnglish = document.referrer.indexOf(location.origin + '/') === 0;
   try { choseEnglish = choseEnglish || localStorage.getItem('language') === 'en'; } catch (e) {}
-  if (/^zh\b/i.test(first) && !choseEnglish) location.replace('zh/' + location.hash);
+  if (/^zh\b/i.test(first) && !choseEnglish) {
+    // Hide the referrer, so the visitor counter sees an arrival and not a move within the site.
+    var hide = document.createElement('meta');
+    hide.name = 'referrer';
+    hide.content = 'no-referrer';
+    document.head.appendChild(hide);
+    window.goingToChinese = true;
+    location.replace('zh/' + location.hash);
+  }
 })();
 </script>
 <title>Chye Kee Beancurd Manufacture Co | Fresh handmade beancurd skin, Singapore</title>
@@ -37,6 +45,7 @@
 <script>document.documentElement.className = 'js';</script>
 <script src="js/menu.js" defer></script>
 <script src="js/video.js" defer></script>
+<script src="js/visits.js" defer></script>
 
 <script type="application/ld+json">
 {
@@ -399,7 +408,9 @@
     <img src="images/stamp-white-300.webp" width="96" height="96" loading="lazy" alt="">
     <p><strong>Chye Kee Beancurd Manufacture Co</strong><br><span lang="zh-Hant">財記腐竹制造行</span></p>
     <p class="footer-links"><a href="https://www.facebook.com/people/Chye-Kee-Beancurd-Manufacture-Company/61573148757431/" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>Facebook</a> <a href="#top">Back to top</a></p>
+    <p class="visits" hidden><strong></strong> Visits</p>
   </div>
 </footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4d3681604f5f42af868edc40f6bddf76"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
